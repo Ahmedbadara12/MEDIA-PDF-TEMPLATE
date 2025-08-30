@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>EFA Accreditation Pass – Print Ready (A4)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Fonts (fall back to system fonts if blocked) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Rubik:wght@400;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ---------- PRINT + PAGE ---------- */
+      @page {
+        size: A4;
+        margin: 0;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: rgb(32, 32, 32);
+        margin: auto;
+      }
+      @media print {
+        * {
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+      }
+
+      /* ---------- THEME ---------- */
+      :root {
+        --bg: #0a0a0a;
+        --panel: #111214; /* deep charcoal panels */
+        --panel-2: #121316;
+        --stroke: #23252a;
+        --gold: #caa567; /* EFA-like gold */
+        --gold-dark: #a68543;
+        --text: #fff;
+        --muted: #e8e8e8;
+        --safe: 7mm; /* inner safe margin so nothing clips */
+      }
+
+      /* ---------- CANVAS ---------- */
+      .page {
+        width: 210mm;
+        height: 297mm;
+        position: relative;
+        overflow: hidden;
+        display: block;
+        background: radial-gradient(
+          1400px 900px at 70% 0%,
+          #1b1b1b 0%,
+          #111 55%,
+          #0a0a0a 100%
+        );
+        margin: auto;
+      }
+      .page + .page {
+        break-before: page;
+      }
+      .content {
+        position: absolute;
+        inset: var(--safe);
+      }
+
+      /* faint diagonal glossy streaks */
+      .page::after {
+        content: "";
+        position: absolute;
+        inset: -10mm;
+        pointer-events: none;
+        opacity: 0.14;
+        background: linear-gradient(
+            62deg,
+            transparent 0 44%,
+            #ffffff10 49%,
+            transparent 54%
+          ),
+          linear-gradient(
+            -62deg,
+            transparent 0 63%,
+            #ffffff06 68%,
+            transparent 73%
+          );
+      }
+
+      /* ---------- HEADER ---------- */
+      .efa-header {
+        text-align: center;
+        margin-top: 8mm;
+        width: 70%;
+        margin: auto;
+        padding: 5px;
+        background-color: var(--bg);
+        border-radius: 7px;
+      }
+      .efa-title {
+        font: 600 19pt Montserrat, Arial, sans-serif;
+        letter-spacing: 0.3px;
+        color: var(--gold);
+        margin: 0 0 2mm;
+      }
+      .efa-sub {
+        font: 800 12pt Montserrat, Arial, sans-serif;
+        letter-spacing: 0.2em;
+        color: var(--gold);
+        margin: 0;
+        text-transform: uppercase;
+      }
+
+      /* round logo placeholder (swap with your real logo img if you wish) */
+      .logo {
+        width: 18mm;
+        height: 18mm;
+        border-radius: 50%;
+        background: #fff;
+        display: grid;
+        place-items: center;
+        color: #111;
+        font: 800 8pt Rubik, Arial;
+      }
+      .logo span {
+        transform: translateY(-0.5px);
+      }
+
+      /* ---------- FRONT: TOP ROW ---------- */
+      .row {
+        display: flex;
+        gap: 9mm;
+      }
+      .card {
+        background: var(--panel);
+        border-radius: 12px;
+        padding: 11mm;
+        box-shadow: 0 0 0 1px var(--stroke) inset;
+      }
+
+      .avatar-card {
+        width: 68mm;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8mm;
+      }
+      .avatar {
+        width: 40mm;
+        height: 40mm;
+        border-radius: 50%;
+        background: linear-gradient(#fff, #f2f2f2);
+        position: relative;
+      }
+      .avatar:before {
+        content: "";
+        position: absolute;
+        width: 18mm;
+        height: 18mm;
+        border-radius: 50%;
+        left: 50%;
+        top: 36%;
+        transform: translate(-50%, -50%);
+        background: #e6e6e6;
+      }
+      .avatar:after {
+        content: "";
+        position: absolute;
+        width: 30mm;
+        height: 20mm;
+        left: 50%;
+        top: 70%;
+        transform: translate(-50%, -50%);
+        background: #e6e6e6;
+        border-bottom-left-radius: 18mm;
+        border-bottom-right-radius: 18mm;
+        border-top-left-radius: 7mm;
+        border-top-right-radius: 7mm;
+      }
+      .idtext {
+        font: 800 10pt Rubik, Arial;
+        color: #fff;
+      }
+
+      .identity-card {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 4mm;
+        text-align: center;
+      }
+      .name {
+        font: 900 24pt Montserrat, Arial;
+        color: #fff;
+      }
+      .role {
+        font: 700 14pt Rubik, Arial;
+        color: #fff;
+      }
+      .org {
+        font: 900 16pt Montserrat, Arial;
+        color: #fff;
+      }
+
+      /* ---------- FRONT: SIGNATURE + CIRCLES ---------- */
+      .block-sig-circles {
+        display: flex;
+        margin-top: 10mm;
+      }
+      .sig {
+        flex: 1;
+        background: var(--panel);
+        border-top-left-radius: 12px;
+        border-bottom-left-radius: 12px;
+        padding: 12mm;
+        box-shadow: 0 0 0 1px var(--stroke) inset;
+      }
+      .divide {
+        width: 0;
+        border-left: 1px solid var(--stroke);
+      }
+      .circles {
+        flex: 1;
+        background: var(--panel);
+        border-top-right-radius: 12px;
+        border-bottom-right-radius: 12px;
+        padding: 12mm;
+        box-shadow: 0 0 0 1px var(--stroke) inset;
+      }
+
+      .sig-title {
+        font: 900 14pt Rubik, Arial;
+        color: #fff;
+        margin: 0 0 18mm;
+        direction: rtl;
+        text-align: right;
+      }
+      .sig-name {
+        font: 900 14pt Rubik, Arial;
+        color: #fff;
+        margin: 0;
+        direction: rtl;
+        text-align: right;
+      }
+
+      .circles-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 8mm 7mm;
+        place-items: center;
+      }
+      .ball {
+        width: 14mm;
+        height: 14mm;
+        border-radius: 50%;
+        border: 2px solid #eee;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font: 900 12pt Rubik, Arial;
+        color: #fff;
+      }
+
+      /* ---------- FRONT: MEDIA RIBBON + TRIANGLE ---------- */
+      .media-ribbon {
+        position: absolute;
+        left: var(--safe);
+        right: var(--safe);
+        bottom: 8mm;
+        height: 18mm;
+        border-radius: 9mm;
+        background: #00000055;
+        display: grid;
+        place-items: center;
+        font: 900 18pt Montserrat, Arial;
+        color: #fff;
+      }
+      .media-ribbon::before {
+        content: "";
+        position: absolute;
+        bottom: -28mm;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 0;
+        border-left: 20mm solid transparent;
+        border-right: 20mm solid transparent;
+        border-top: 30mm solid var(--gold);
+        filter: drop-shadow(0 -2mm 2mm #00000060);
+      }
+      .media-ribbon::after {
+        content: "";
+        position: absolute;
+        bottom: -16mm;
+        left: 50%;
+        transform: translateX(-50%) scale(0.78);
+        width: 0;
+        height: 0;
+        border-left: 20mm solid transparent;
+        border-right: 20mm solid transparent;
+        border-top: 30mm solid var(--gold-dark);
+        opacity: 0.6;
+      }
+
+      /* ---------- BACK: LISTS ---------- */
+      .lists {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8mm;
+        margin-top: 5mm;
+      }
+      .list {
+        background: var(--panel);
+        border-radius: 12px;
+        padding: 10mm;
+        box-shadow: 0 0 0 1px var(--stroke) inset;
+      }
+      .list.en {
+        direction: ltr;
+      }
+      .list.ar {
+        direction: rtl;
+        text-align: right;
+      }
+      .li {
+        display: flex;
+        align-items: center;
+        gap: 6mm;
+        margin: 2mm 0;
+      }
+      .badge {
+        width: 10mm;
+        height: 10mm;
+        border-radius: 50%;
+        border: 2px solid #eee;
+        display: grid;
+        place-items: center;
+        font: 900 10pt Rubik, Arial;
+        color: #fff;
+      }
+      .item {
+        font: 800 12pt Rubik, Arial;
+        color: #fff;
+      }
+
+      /* ---------- BACK: TERMS + QR ---------- */
+      .row-terms-qr {
+        display: grid;
+        grid-template-columns: 1.3fr 0.7fr;
+        gap: 8mm;
+        margin-top: 4mm;
+      }
+      .terms {
+        background: var(--panel);
+        border-radius: 12px;
+        padding: 10mm;
+        box-shadow: 0 0 0 1px var(--stroke) inset;
+        color: #f2f2f2;
+        font: 700 15pt Rubik, Arial;
+        line-height: 2;
+      }
+      .qr {
+        background: var(--panel);
+        border-radius: 12px;
+        padding: 8mm;
+        box-shadow: 0 0 0 1px var(--stroke) inset;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .qr-placeholder {
+        width: 60mm;
+        height: 60mm;
+        background: #fff;
+        border-radius: 4mm;
+        display: grid;
+        place-items: center;
+        font: 700 9pt Rubik, Arial;
+        color: #111;
+      }
+
+      /* ---------- BACK: SPONSORS ---------- */
+      .sponsors {
+        margin-top: 3mm;
+        bottom: 7mm;
+        display: flex;
+        align-items: center;
+        justify-content: space-evenly;
+        border: 1px solid var(--gold-dark);
+        border-radius: 7px;
+        flex-direction: column;
+        padding: 2px;
+        
+      }
+      .sponsors .label {
+        font: 900 12pt Montserrat, Arial;
+        color: var(--gold);
+        margin-right: 2mm;
+      }
+      .logos{ 
+        width: 100%;
+        display: flex;
+        justify-content: space-evenly;
+        margin-top: 2mm;
+      }
+      .slogo {
+        width: 14mm;
+        height: 14mm;
+        border-radius: 50%;
+        background: linear-gradient(#e8e8e8, #cfcfcf);
+      }
+
+      /* utility */
+      .mt-10 {
+        margin-top: 10mm;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ================= FRONT ================= -->
+    <section class="page">
+      <div class="content">
+        <div class="logo"><span>EFA</span></div>
+
+        <header class="efa-header">
+          <h1 class="efa-title">EGYPTIAN FOOTBALL ASSOCIATION</h1>
+          <p class="efa-sub">A C C R E D I T A T I O N&nbsp;&nbsp;P A S S</p>
+        </header>
+
+        <div class="row mt-10">
+          <!-- Left: avatar + ID -->
+          <div class="card avatar-card">
+            <div class="avatar" aria-hidden="true"></div>
+            <div class="idtext">ID Number : 0001</div>
+          </div>
+
+          <!-- Right: name / role / org -->
+          <div class="card identity-card">
+            <div class="name">Ahmed Ismail</div>
+            <div class="role">Journalist</div>
+            <div class="org">EFA</div>
+          </div>
+        </div>
+
+        <!-- Signature + Circles -->
+        <div class="block-sig-circles">
+          <div class="sig">
+            <p class="sig-title">المدير التنفيذي</p>
+            <p class="sig-name">د / مصطفى عزام</p>
+          </div>
+          <div class="divide"></div>
+          <div class="circles">
+            <div class="circles-grid">
+              <div class="ball">1</div>
+              <div class="ball">2</div>
+              <div class="ball">3</div>
+              <div class="ball">4</div>
+              <div class="ball">5</div>
+              <div class="ball">6</div>
+              <div class="ball">7</div>
+              <div class="ball">8</div>
+              <div class="ball">9</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom ribbon -->
+        <div class="media-ribbon">Media</div>
+      </div>
+    </section>
+
+    <!-- ================= BACK ================= -->
+    <section class="page">
+      <div class="content">
+        <div class="logo"><span>EFA</span></div>
+
+        <header class="efa-header">
+          <h1 class="efa-title">EGYPTIAN FOOTBALL ASSOCIATION</h1>
+          <p class="efa-sub">A C C R E D I T A T I O N&nbsp;&nbsp;P A S S</p>
+        </header>
+
+        <div class="lists">
+          <div class="list en">
+            <div class="li">
+              <span class="badge">1</span
+              ><span class="item">Field of play</span>
+            </div>
+            <div class="li">
+              <span class="badge">2</span
+              ><span class="item">Dressing rooms</span>
+            </div>
+            <div class="li">
+              <span class="badge">3</span><span class="item">Public areas</span>
+            </div>
+            <div class="li">
+              <span class="badge">4</span
+              ><span class="item">Operation areas</span>
+            </div>
+            <div class="li">
+              <span class="badge">5</span><span class="item">VIP area</span>
+            </div>
+            <div class="li">
+              <span class="badge">6</span
+              ><span class="item">Media tribune</span>
+            </div>
+            <div class="li">
+              <span class="badge">7</span><span class="item">Media centre</span>
+            </div>
+            <div class="li">
+              <span class="badge">8</span
+              ><span class="item">Broadcast area</span>
+            </div>
+            <div class="li">
+              <span class="badge">9</span
+              ><span class="item">Hospitality area</span>
+            </div>
+          </div>
+
+          <div class="list ar">
+            <div class="li">
+              <span class="badge">١</span
+              ><span class="item">منطقة أرض الملعب</span>
+            </div>
+            <div class="li">
+              <span class="badge">٢</span
+              ><span class="item">مناطق غرف الملابس</span>
+            </div>
+            <div class="li">
+              <span class="badge">٣</span
+              ><span class="item">مناطق الجماهير</span>
+            </div>
+            <div class="li">
+              <span class="badge">٤</span
+              ><span class="item">مناطق العمليات</span>
+            </div>
+            <div class="li">
+              <span class="badge">٥</span
+              ><span class="item">مناطق الشخصيات الهامة</span>
+            </div>
+            <div class="li">
+              <span class="badge">٦</span
+              ><span class="item">مدرج الإعلاميين</span>
+            </div>
+            <div class="li">
+              <span class="badge">٧</span
+              ><span class="item">المركز الإعلامي</span>
+            </div>
+            <div class="li">
+              <span class="badge">٨</span><span class="item">مناطق البث</span>
+            </div>
+            <div class="li">
+              <span class="badge">٩</span
+              ><span class="item">مناطق الضيافة</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="row-terms-qr">
+          <div class="terms">
+            By using this accreditation Card and/or other access passes, you
+            agree to its terms &amp; conditions and other EFA competitions
+            regulations and decisions.
+          </div>
+          <div class="qr">
+            <!-- Replace this placeholder with your real QR image if you have one -->
+            <div class="qr-placeholder">QR Code</div>
+          </div>
+        </div>
+
+        <div class="sponsors">
+          <div class="label">Sponsors</div>
+          <div class="logos"><span class="slogo"></span><span class="slogo"></span
+            ><span class="slogo"></span> <span class="slogo"></span
+            ><span class="slogo"></span><span class="slogo"></span></div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>
